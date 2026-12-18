@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e5232e">
+<title>THANGDEPTRAI - CỬA HÀNG ACC GAME</title>
+<style>
+:root{--red:#e5232e;--dark:#242424;--muted:#777;--bg:#f5f6f8;--line:#ececec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial, sans-serif;color:var(--dark)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0000000d}
+.top{background:var(--red);color:#fff;text-align:center;padding:7px 12px;font-size:12px}
+.head{max-width:1050px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border-radius:13px;background:var(--red);color:white;display:grid;place-items:center;font-weight:900;font-size:17px}
+.brand{flex:1}.brand b{display:block;color:var(--red);font-size:20px;letter-spacing:.4px}.brand span{font-size:11px;color:#777;letter-spacing:1.2px}
+.cart{background:#fff1f1;color:var(--red);border:0;border-radius:12px;padding:10px 12px;font-weight:bold}
+main{max-width:1050px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#d71925,#fa555b);border-radius:19px;color:white;padding:24px 20px;overflow:hidden;position:relative}
+.hero small{opacity:.9;font-weight:bold;letter-spacing:1px}.hero h1{font-size:27px;margin:10px 0 7px}.hero p{font-size:13px;line-height:1.5;max-width:520px;margin:0 0 16px}.hero .tag{display:inline-block;background:#ffffff24;border:1px solid #ffffff55;padding:8px 11px;border-radius:30px;font-size:12px}
+.notice{margin:15px 0;background:#fff;border:1px solid #ffd6d8;border-radius:13px;padding:13px 14px;font-size:12px;line-height:1.55}
+.notice b{color:var(--red);display:block;margin-bottom:4px}
+.toolbar{display:flex;gap:9px;margin:16px 0 13px}
+input,select{font:inherit;border:1px solid var(--line);background:white;border-radius:11px;padding:12px;outline:none}
+#search{flex:1;min-width:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:19px 0 12px}
+.section-title h2{font-size:18px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.thumb{height:112px;background:linear-gradient(135deg,#ffe5e6,#fff4f4);display:grid;place-items:center;color:var(--red);font-size:36px;font-weight:900}
+.info{padding:12px}.info h3{font-size:14px;margin:0 0 7px;line-height:1.35}.desc{font-size:11px;color:var(--muted);min-height:30px;line-height:1.4}
+.price{font-size:16px;color:var(--red);font-weight:800;margin:9px 0}
+.buy{width:100%;border:0;background:var(--red);color:white;border-radius:10px;padding:11px;font-weight:bold}
+.buy:active,.primary:active{transform:scale(.98)}
+.empty{display:none;text-align:center;background:#fff;padding:25px;border-radius:14px;color:#777}
+footer{text-align:center;padding:24px 14px;color:#888;font-size:11px;line-height:1.7}
+.modal-bg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal{background:#fff;width:min(440px,100%);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+.modal h2{font-size:19px;margin:0 0 8px}.modal p{font-size:13px;color:#666;line-height:1.5}
+.order-code{background:#fff1f1;color:var(--red);padding:13px;border-radius:10px;text-align:center;font-weight:900;font-size:20px;letter-spacing:1px;margin:13px 0}
+.primary,.secondary{width:100%;border:0;border-radius:11px;padding:13px;font-weight:bold;margin-top:8px}
+.primary{background:var(--red);color:white}.secondary{background:#f1f1f1;color:#333}
+.smallnote{font-size:11px!important;color:#888!important}
+
+
+.zalo-float{position:fixed;right:16px;bottom:18px;z-index:8;background:#087cf0;color:#fff;text-decoration:none;font-weight:900;font-size:14px;border-radius:999px;padding:14px 19px;box-shadow:0 5px 18px #0003;border:3px solid #fff}
+\n.notice-overlay{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.notice-panel{width:min(520px,100%);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 55px #0004}
+.notice-head{background:var(--red);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:10px}
+.notice-head strong{font-size:16px;flex:1}
+.notice-actions{display:flex;gap:7px}
+.notice-actions button{border:1px solid #ffffff88;background:#ffffff1c;color:#fff;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:bold}
+.notice-body{padding:18px 19px;font-size:13px;line-height:1.65}
+.notice-body .warning-title{text-align:center;color:var(--red);font-weight:900;font-size:16px;margin:0 0 14px}
+.notice-body p{margin:10px 0}
+.notice-body .fineprint{font-size:11px;color:#777;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.thumb{height:145px}.hero{padding:34px}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<div class="notice-overlay" id="welcomeNotice" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+ <section class="notice-panel">
+  <div class="notice-head">
+   <strong id="noticeTitle">THANGDEPTRAI • THÔNG BÁO</strong>
+   <div class="notice-actions">
+    <button onclick="closeNotice(false)">ĐÓNG</button>
+    <button onclick="closeNotice(true)">TẮT 1 GIỜ</button>
+   </div>
+  </div>
+  <div class="notice-body">
+   <p class="warning-title">------ VUI LÒNG ĐỌC KĨ ------</p>
+   <p>• Cần đăng nhập/đăng ký tài khoản trước khi mua acc.</p>
+   <p>• Khi mua acc, hãy lưu mã đơn hàng và nhấn nút Zalo ở góc dưới bên phải để liên hệ nhận acc và được hướng dẫn thanh toán.</p>
+   <p>• Shop sẽ xác nhận đơn, thông tin acc và phương thức thanh toán trước khi bạn chuyển khoản. Chỉ thanh toán khi đã thống nhất rõ ràng.</p>
+   <p>• Với tài khoản có liên quan đến phần mềm bên thứ ba, shop sẽ thông báo rõ rủi ro. Không sử dụng phần mềm vi phạm quy định trò chơi; chỉ giao dịch tài khoản được nhà phát hành cho phép chuyển nhượng.</p>
+   <p class="fineprint">Vui lòng kiểm tra kỹ thông tin và điều kiện giao dịch trước khi thanh toán. Thông báo này không thay thế các quyền hợp pháp của khách hàng.</p>
+  </div>
+ </section>
+</div>
+<header>
+ <div class="top">CỬA HÀNG SẢN PHẨM GAME • HỖ TRỢ QUA ZALO</div>
+ <div class="head">
+  <div class="logo">TD</div>
+  <div class="brand"><b>THANGDEPTRAI</b><span>CỬA HÀNG ACC GAME</span></div>
+  <button class="cart" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SẢN PHẨM ↓</button>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <small>WELCOME TO THANGDEPTRAI</small>
+  <h1>THANGDEPTRAI</h1><p style="font-weight:800;letter-spacing:1px;margin:0 0 10px">CỬA HÀNG ACC GAME</p><p>Tìm sản phẩm game mà bạn yêu thích!</p>
+  <p>Chọn sản phẩm, tạo mã đơn hàng và gửi mã qua Zalo. Shop sẽ xác nhận trước khi thanh toán.</p>
+  <span class="tag">✓ Đặt hàng dễ dàng • Hỗ trợ trực tiếp</span>
+ </section>
+ <div class="notice">
+  <b>----- VUI LÒNG ĐỌC KĨ-----</b>
+  Website hiện tiếp nhận yêu cầu đặt hàng. Đơn chỉ được xác nhận sau khi shop kiểm tra tình trạng sản phẩm và thống nhất với khách. Không chuyển khoản trước khi xác nhận.
+ </div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="🔎 Tìm sản phẩm..." oninput="filterProducts()">
+  <select id="sort" onchange="filterProducts()" aria-label="Sắp xếp">
+   <option value="all">Tất cả</option><option value="low">Giá thấp</option><option value="high">Giá cao</option>
+  </select>
+ </div>
+ <section id="products">
+  <div class="section-title"><h2>🔥 Sản phẩm nổi bật</h2><span id="count">4 sản phẩm</span></div>
+  <div class="grid" id="grid">
+   <article class="product" data-name="acc game mẫu 01" data-price="50000"><div class="thumb">🎮</div><div class="info"><h3>Acc game mẫu 01</h3><div class="desc">Mô tả sản phẩm sẽ được cập nhật.</div><div class="price">50.000đ</div><button class="buy" onclick="createOrder('Acc game mẫu 01','50.000đ')">MUA NGAY</button></div></article>
+   <article class="product" data-name="acc game mẫu 02" data-price="80000"><div class="thumb">🕹️</div><div class="info"><h3>Acc game mẫu 02</h3><div class="desc">Mô tả sản phẩm sẽ được cập nhật.</div><div class="price">80.000đ</div><button class="buy" onclick="createOrder('Acc game mẫu 02','80.000đ')">MUA NGAY</button></div></article>
+   <article class="product" data-name="acc game mẫu 03" data-price="120000"><div class="thumb">⭐</div><div class="info"><h3>Acc game mẫu 03</h3><div class="desc">Mô tả sản phẩm sẽ được cập nhật.</div><div class="price">120.000đ</div><button class="buy" onclick="createOrder('Acc game mẫu 03','120.000đ')">MUA NGAY</button></div></article>
+   <article class="product" data-name="yêu cầu tìm acc" data-price="0"><div class="thumb">🔍</div><div class="info"><h3>Yêu cầu tìm acc</h3><div class="desc">Gửi yêu cầu để shop kiểm tra và báo giá.</div><div class="price">Liên hệ</div><button class="buy" onclick="createOrder('Yêu cầu tìm acc','Chờ báo giá')">GỬI YÊU CẦU</button></div></article>
+  </div>
+  <div class="empty" id="empty">Không tìm thấy sản phẩm phù hợp.</div>
+ </section>
+</main>
+
+<a class="zalo-float" href="https://zaloapp.com/qr/p/1gm4pgtr9llyc?src=qr" target="_blank" rel="noopener" aria-label="Liên hệ shop qua Zalo">Zalo</a>
+<footer>© 2026 THANGDEPTRAI • CỬA HÀNG ACC GAME<br>Thông tin sản phẩm và điều kiện giao dịch cần được xác nhận trước khi thanh toán.</footer>
+
+<div class="modal-bg" id="modal">
+ <div class="modal">
+  <h2>🎉 Đơn hàng đã được tạo!</h2>
+  <p>Hãy gửi mã đơn qua Zalo để shop kiểm tra và xác nhận sản phẩm.</p>
+  <div class="order-code" id="code"></div>
+  <p id="orderDetail"></p>
+  <button class="primary" onclick="sendZalo()">GỬI MÃ QUA ZALO</button>
+  <button class="secondary" onclick="copyOrder()">SAO CHÉP MÃ ĐƠN</button>
+  <button class="secondary" onclick="closeModal()">ĐÓNG</button>
+  <p class="smallnote">Nếu Zalo chưa mở, hãy sao chép mã đơn và gửi thủ công cho shop.</p>
+ </div>
+</div>
+<script>
+
+const NOTICE_HIDE_KEY = "tdp_notice_hide_until";
+(function showNoticeIfNeeded(){
+ const until = Number(localStorage.getItem(NOTICE_HIDE_KEY) || 0);
+ if (Date.now() < until) document.getElementById("welcomeNotice").style.display = "none";
+})();
+function closeNotice(hideForHour){
+ if(hideForHour) localStorage.setItem(NOTICE_HIDE_KEY, String(Date.now() + 60*60*1000));
+ document.getElementById("welcomeNotice").style.display = "none";
+}
+/* Zalo liên hệ của shop */
+const ZALO_LINK = "https://zaloapp.com/qr/p/1gm4pgtr9llyc?src=qr";
+let currentOrder = null;
+function createOrder(name,price){
+ const code="TDP-"+Math.floor(100000+Math.random()*900000);
+ currentOrder={code,name,price};
+ document.getElementById("code").textContent=code;
+ document.getElementById("orderDetail").textContent="Sản phẩm: "+name+" • Giá niêm yết: "+price;
+ document.getElementById("modal").style.display="flex";
+}
+function sendZalo(){
+ if(!currentOrder)return;
+ const message="Xin chào THANGDEPTRAI! Mình muốn hỏi về đơn hàng:\nMã đơn: "+currentOrder.code+"\nSản phẩm: "+currentOrder.name+"\nGiá hiển thị: "+currentOrder.price+"\nVui lòng xác nhận tình trạng sản phẩm và hướng dẫn tiếp theo.";
+ try { sessionStorage.setItem("tdp_pending_zalo_message", message); } catch(e) {}
+ window.open(ZALO_LINK, "_blank");
+}
+function copyOrder(){
+ if(!currentOrder)return;
+ const text="Mã đơn: "+currentOrder.code+" | Sản phẩm: "+currentOrder.name+" | Giá: "+currentOrder.price;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert("Đã sao chép thông tin đơn hàng!")).catch(()=>alert(text));}
+ else alert(text);
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const sort=document.getElementById("sort").value;
+ const grid=document.getElementById("grid");
+ const cards=[...grid.querySelectorAll(".product")];
+ cards.sort((a,b)=>sort==="low"?Number(a.dataset.price)-Number(b.dataset.price):sort==="high"?Number(b.dataset.price)-Number(a.dataset.price):0);
+ cards.forEach(c=>grid.appendChild(c));
+ let shown=0;
+ cards.forEach(c=>{const ok=c.dataset.name.includes(q);c.style.display=ok?"":"none";if(ok)shown++;});
+ document.getElementById("count").textContent=shown+" sản phẩm";
+ document.getElementById("empty").style.display=shown?"none":"block";
+}
+</script>
+</body>
+</html>
